@@ -23,17 +23,21 @@ function init(): Promise<void> {
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {
-  // Frontend files don't need the database; only API calls do.
-  if (req.url?.startsWith('/v1')) {
-    try {
-      await init();
-    } catch (err) {
-      console.error('Initialization failed:', err);
-      res.statusCode = 500;
-      res.setHeader('Content-Type', 'application/json');
-      res.end(JSON.stringify({ error: 'Server initialization failed' }));
-      return;
-    }
+  try {
+    await init();
+  } catch (err) {
+    console.error('Initialization failed:', err);
+    res.statusCode = 500;
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({ error: 'Server initialization failed' }));
+    return;
   }
+
+  // The vercel.json rewrite replaces the URL with /api, so rebuild /v1/... from the `path` param.
+  const url = new URL(req.url || '/', 'http://localhost');
+  const apiPath = url.searchParams.get('path') ?? '';
+  url.searchParams.delete('path');
+  req.url = `/v1/${apiPath}${url.search}`;
+
   return app(req as any, res as any);
 }

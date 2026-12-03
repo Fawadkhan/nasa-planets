@@ -1,12 +1,12 @@
 {
-    "version": 2,
-    "functions": {
-      "api/index.ts": {
-        "includeFiles": "{data,public}/**"
-      }
-    },
-    "rewrites": [
-      { "source": "/(.*)", "destination": "/api" }
-    ]
-  }
-  
+  "version": 2,
+  "functions": {
+    "api/index.ts": {
+      "includeFiles": "data/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/v1/:path*", "destination": "/api?path=:path*" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
