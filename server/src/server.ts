@@ -1,17 +1,12 @@
 import app from './app';
 
-import mongoConnect from './services/mongo';
-import { loadPlanetsData } from './models/planets.model';
-import { initializeLaunches } from './models/launches.model';
+import { ensureReady } from './services/init';
 
 const PORT = process.env.PORT || 8000;
 
 async function startServer() {
-  await mongoConnect();
-  await loadPlanetsData();
-  await initializeLaunches();
+  await ensureReady();
 
-  
   app.listen(PORT, () => {
     console.log(`========================= Server listening on port: ${PORT}=========================`);
   });

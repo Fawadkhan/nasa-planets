@@ -5,6 +5,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 
 import api from './routes/api';
+import { ensureReady } from './services/init';
 
 
 
@@ -20,7 +21,15 @@ app.use(cors({
 app.use(morgan('combined'));
 app.use(express.json());
 
-app.use('/v1', api);
+app.use('/v1', async (_req, res, next) => {
+    try {
+        await ensureReady();
+        next();
+    } catch (err) {
+        console.error('Initialization failed:', err);
+        res.status(500).json({ error: 'Server initialization failed' });
+    }
+}, api);
 
 
 
