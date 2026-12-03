@@ -1,4 +1,4 @@
-import app from './api';
+import app from './app';
 
 import mongoConnect from './services/mongo';
 import { loadPlanetsData } from './models/planets.model';

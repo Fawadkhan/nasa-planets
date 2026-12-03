@@ -3,7 +3,7 @@ import cors from 'cors';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 
-import api from '../routes/api';
+import api from './routes/api';
 
 
 
