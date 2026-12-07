@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const MONGO_URL = process.env.MONGO_URI
+const MONGO_URL = process.env.MONGO_URI || ''
 
 mongoose.connection.once('connected', () => {
   console.log('========================= Mongoose connected ==========================');
@@ -16,9 +16,6 @@ mongoose.connection.on('error', (err) => {
 async function connectWithRetry(): Promise<void> {
   console.log('Attempting MongoDB connection...');
 
-  if(!MONGO_URL) {
-     throw Error("Cannot find DB")
-  }
 
   try {
     await mongoose.connect(MONGO_URL, {
