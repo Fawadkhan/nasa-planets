@@ -13,12 +13,18 @@ export const postLaunch = async (req: Request, res: Response) => {
   if(!launch.mission || !launch.rocket || !launch.launchDate || !launch.target) {
     return res.status(400).json({
       error: 'Missing required launch property',
-      errorMessage: `Missing launch options`
     });
   }
+
+  if(isNaN(new Date(launch.launchDate).valueOf())) {
+    return res.status(400).json({
+      error: 'Invalid launch date',
+    });
+  }
+
   await addNewLaunch(launch);
 
-  return res.status(200).json(launch);
+  return res.status(201).json(launch);
 }
 
 // DELETE request to abort a launch
